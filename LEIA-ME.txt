@@ -1,0 +1,32 @@
+ROTAFÁCIL — VERSÃO 0.2 — CORREÇÕES DE GPS E ENDEREÇOS
+
+COMO USAR
+1. Extraia todos os arquivos juntos. No computador, para testar, execute no terminal dentro da pasta: python -m http.server 8000. Abra http://localhost:8000 no navegador.
+2. Para usar no Android com GPS e instalação, publique os arquivos estáticos em hospedagem HTTPS (por exemplo, GitHub Pages). Abra o endereço no Chrome, permita a localização e use o menu ⋮ > Adicionar à tela inicial / Instalar aplicativo. Não é um APK. O pacote não está publicado.
+3. Crie uma conta gratuita em https://myprojects.geoapify.com/, crie um projeto e copie a chave de API. Não precisa cadastrar cartão no plano gratuito. Cole a chave em Configurar. Restrinja a chave ao domínio publicado; não coloque a chave no repositório público.
+4. Adicione endereços, um por linha. Para informar o nome e a janela: Padaria | Rua X, 123, Guaxupé - MG | 07:00 | 11:00. O horário é a janela de recebimento, não o horário de funcionamento.
+5. Para fotos, toque em Adicionar > Importar fotos. Selecione imagens, aguarde o OCR em português e revise o texto. O botão Sugerir linhas de endereço procura padrões de rua e número; não identifica perfeitamente tabelas e não garante que a cidade esteja correta. Corrija e adicione.
+6. O botão Adicionar e localizar busca automaticamente os pontos se a chave estiver configurada. Endereços de alta confiança com rua, número e cidade compatíveis são posicionados; os demais pedem confirmação. Você pode pular ou marcar no mapa. Em Editar, consulte horário público quando disponível, ou abra Google Maps para verificar. Preencha a janela de recebimento e duração de descarga. Horário comercial público não entra automaticamente como janela de recebimento.
+7. Ative GPS ou defina partida. Quando todos os endereços forem localizados, a rota é calculada automaticamente se houver partida e chave. Também pode tocar Otimizar rota. O algoritmo compara tempos por vias e considera janelas de recebimento, espera e descarga; tenta minimizar violações e tempo total. A partir de oito entregas é heurístico, não uma garantia matemática de ótimo global.
+8. Abra a próxima parada no Waze ou Google Maps. Volte ao RotaFácil e conclua a entrega. O aplicativo remove a parada, mantém histórico e recalcula as pendentes. O GPS pode ser suspenso pelo Android quando o aplicativo fica em segundo plano; o Waze não envia automaticamente o estado da entrega.
+9. Exporte backup regularmente. Dados e chave ficam no armazenamento local do navegador. Não compartilhe backups de clientes sem autorização. Fotos são processadas localmente pelo Tesseract.js (o motor e idioma são baixados pela internet); consultas de endereço e coordenadas são enviadas ao Geoapify. Mapas e serviços dependem de conexão. Não use enquanto dirige.
+
+LIMITES E TESTES
+- Até 29 entregas por rota nesta versão; plano Geoapify gratuito com até 3.000 créditos/dia (matrizes consomem vários créditos). Não há cobrança dentro do app; se o limite acabar, aguarde renovação ou reduza as consultas. Não é um serviço ilimitado.
+- Sem trânsito ao vivo próprio, instruções por voz próprias ou navegação curva a curva interna. O Waze/Maps fornecem essa navegação. Estimativas de tempo não são garantias; recalcule quando necessário. O perfil de caminhão é genérico e não substitui a conferência das restrições reais do veículo.
+- Janelas de recebimento são para o dia atual; não são aceitas janelas que atravessam a meia-noite. Horários ausentes permanecem desconhecidos.
+- Sintaxe JS validada com Node e testes unitários do algoritmo executados. Teste de interface executado em Chromium com HTML em memória, GPS, Leaflet, armazenamento e API simulados: cadastro sem chave, teste da chave, localização automática, cálculo, conclusão e recálculo passaram. Navegação HTTP real bloqueada pelo ambiente. GPS físico, mapas reais, OCR e Geoapify ainda precisam ser testados no aparelho e com chave real.
+
+FONTES TÉCNICAS
+https://apidocs.geoapify.com/docs/geocoding/
+https://apidocs.geoapify.com/docs/route-matrix/
+https://apidocs.geoapify.com/docs/routing/
+https://apidocs.geoapify.com/docs/place-details/
+https://www.geoapify.com/pricing/
+https://developers.google.com/waze/deeplinks
+https://developers.google.com/maps/documentation/urls/get-started
+https://github.com/naptha/tesseract.js
+https://leafletjs.com/
+
+ATUALIZAÇÃO DO GITHUB
+Extraia o ZIP e envie os dez arquivos para a raiz do repositório existente, substituindo os arquivos antigos. Não envie o ZIP. Após a publicação, recarregue a página (Ctrl+F5 no computador), confirme v0.2 no cabeçalho. No celular, permita localização e configure a chave gratuita dentro do próprio app. Não envie chave ou dados de clientes ao GitHub.
